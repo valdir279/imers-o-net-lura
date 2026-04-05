@@ -1,0 +1,143 @@
+﻿/* Netflix-style inspired theme */
+:root {
+  /* variables de cor para facilitar alterações globais */
+  --bg: #141414; /* fundo principal escuro */
+  --bg-rgb: 20, 20, 20; /* rgb para gradiente */
+  --bg-rgb2: 15, 15, 15; /* rgb para gradiente escuro */
+  --surface: #1f1f1f; /* superfície de cartão escura */
+  --surface-2: #252525; /* segundo tom de superfície */
+  --text: #f8f8f8; /* texto principal claro */
+  --subtext: #b3b3b3; /* texto secundário levemente opaco */
+  --accent: #e50914; /* cor de ação Netflix */
+  --radius: 12px; /* borda arredondada padrão */
+}
+
+/* Light mode variables */
+.light-mode {
+  --bg: #f5f5f5; /* fundo claro */
+  --bg-rgb: 245, 245, 245; /* rgb para gradiente */
+  --bg-rgb2: 240, 240, 240; /* rgb para gradiente claro */
+  --surface: #ffffff; /* superfície branca */
+  --surface-2: #e0e0e0; /* tom claro */
+  --text: #141414; /* texto escuro */
+  --subtext: #666666; /* texto secundário */
+  --accent: #e50914; /* mantém o vermelho */
+}
+
+* {
+  /* aplica o box-model include padding/border em width/height */
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0; /* remove margens padrões do navegador */
+  padding: 0; /* remove padding padrão */
+  height: 100%; /* garante 100% de altura para gravar filhos */
+  font-family: 'Helvetica Neue', Arial, sans-serif; /* tipo de fonte clean */
+  background: radial-gradient(circle at 20% 10%, #2a2a2a 0%, #101010 45%, var(--bg) 100%); /* fundo gradiente escuro */
+  color: var(--text); /* cor do texto de base */
+}
+
+body {
+  display: grid; /* usa grid para centralizar único filho */
+  place-items: center; /* centraliza vertical/horizontalmente */
+  min-height: 100vh; /* garante altura mínima de viewport */
+}
+
+main {
+  width: min(980px, 94vw); /* largura responsiva até limite */
+  max-width: 980px; /* limite máximo fixo */
+  position: relative; /* permite posicionamento absoluto do botão */
+  background: linear-gradient(180deg, rgba(var(--bg-rgb), 0.85), rgba(var(--bg-rgb2), 0.85)); /* painel semi-transparente adaptável */
+  border: 1px solid #2c2c2c; /* contorno discreto */
+  border-radius: var(--radius); /* borda arredondada */
+  padding: 2.5rem; /* espaçamento interno */
+  box-shadow: 0 24px 40px rgba(0,0,0,0.5); /* sombra destacada */
+  text-align: center; /* centraliza texto */
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem); /* escala responsiva com limites */
+  margin: 0 0 1.5rem; /* margem inferior espaçando título */
+  letter-spacing: 0.03em; /* espaçamento de letras subtil */
+  color: #ffffff; /* título branco */
+}
+
+.profiles {
+  display: flex; /* layout de linha para itens */
+  justify-content: center; /* centra os filhos horizontalmente */
+  gap: 1.1rem; /* espaçamento entre cards */
+  flex-wrap: wrap; /* quebra em múltiplas linhas em telas menores */
+  list-style: none; /* remove os pontos da lista */
+  margin: 0; /* remove margem padrão de listas */
+  padding: 0; /* remove padding padrão de listas */
+}
+
+.profile {
+  background: var(--surface); /* fundo do card */
+  border: 1px solid #2f2f2f; /* borda escura */
+  border-radius: 16px; /* cantos arredondados do card */
+  width: 158px; /* largura fixa para layout */
+  padding: 0.7rem; /* espaçamento interno */
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease; /* animação suave */
+  cursor: pointer; /* aparência clicável */
+}
+
+.profile:hover,
+.profile:focus-within {
+  border-color: var(--accent); /* borda vermelha no hover/focus */
+  box-shadow: 0 8px 16px rgba(229, 9, 20, 0.283); /* glow leve */
+  transform: translateY(-3px) scale(1.02); /* eleva e aumenta sutil */
+}
+
+figure {
+  margin: 0; /* remove margem default */
+  position: relative; /* permite posicionamento futuro */
+  border-radius: 10px; /* arredonda o contêiner da imagem */
+  overflow: hidden; /* garante recorte no arredondado */
+}
+
+figure img {
+  display: block; /* remove espaçamento inline */
+  width: 100%; /* ocupa todo width do pai */
+  height: auto; /* mantém proporção */
+  aspect-ratio: 1 / 1; /* define área quadrada */
+  object-fit: cover; /* cobertura e corte central */
+  border-radius: 10px; /* arredonda imagem (mesmo do figure) */
+}
+
+figcaption {
+  color: var(--text); /* texto claro */
+  font-weight: 700; /* negrito */
+  font-size: 0.96rem; /* tamanho de texto do label */
+  margin-top: 0.55rem; /* espaçamento acima do label */
+}
+
+#theme-toggle {
+  position: absolute; /* posiciona no canto superior direito */
+  top: 1rem;
+  right: 1rem;
+  background: var(--surface); /* fundo adaptável */
+  border: 1px solid var(--subtext); /* borda sutil */
+  border-radius: var(--radius); /* arredondado */
+  color: var(--text); /* texto adaptável */
+  font-size: 1.2rem; /* tamanho do ícone */
+  padding: 0.5rem; /* espaçamento interno */
+  cursor: pointer; /* aparência clicável */
+  transition: background 0.3s ease; /* transição suave */
+}
+
+#theme-toggle:hover {
+  background: var(--surface-2); /* hover sutil */
+}
+
+@media (max-width: 520px) {
+  .profile {
+    width: 44vw; /* largura adaptativa mobile */
+  }
+
+  main {
+    padding: 1.5rem; /* menos padding em telas pequenas */
+  }
+}
+
